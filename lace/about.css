@@ -1,7 +1,7 @@
 /* About page (her Figma about-page 830:489, 2026-11-12 revision), on top of
    lace.css: the page dot grid; the opening, her line in the middle of a room
    of cream tiles set at four depths; three chapters in one centred column
-   (56/60 heading, 30/34 text, 818 wide at 1440); the home footer. */
+   (56/60 heading, 30/34 text, 818 wide at 1440); the home footer (foot.css). */
 
 .dots { position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background: radial-gradient(circle, rgba(27, 27, 27, .16) 1.1px, transparent 1.6px) 0 0 / 17px 17px;
@@ -39,11 +39,13 @@ main { position: relative; z-index: 2; }
 /* a link's underline draws in once its words have risen (lines.js) */
 .ab3-ch .txt a:has(.mw:not(.up)) { background-size: 0 1px; }
 
-/* footer, 160 under the last chapter */
-.ab3-page .foot { padding-top: calc(clamp(120px, 120px + 40 * (100vw - 402px) / 1038, 160px) + var(--gx) * 160 / 1440); }
 
 
 /* phone (her 1151:12650): her line 40/36 */
 @media (max-width: 600px) {
   .ab3-top h1 { line-height: 36px; }
 }
+
+/* her photos lift off the page a little (830:489, 2026-12-12): the case
+   studies' warm grey (75,68,48), three layers, a touch downward */
+.ab3-tile { box-shadow: 0 0 3px rgba(75, 68, 48, .07), 0 4px 20px -2px rgba(75, 68, 48, .09), 0 8px 56px -6px rgba(75, 68, 48, .12); }

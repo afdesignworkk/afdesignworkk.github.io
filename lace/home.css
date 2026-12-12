@@ -9,9 +9,8 @@
   --edge: calc(20 * var(--px));
 }
 
-/* the 20 edge: header, hero, footer, loader */
+/* the 20 edge: header, hero, loader (the footer's is in foot.css) */
 .top { left: var(--edge); right: var(--edge); }
-.foot { padding-left: var(--edge); padding-right: var(--edge); }
 .ld__name { left: var(--edge); }
 .ld__pct { right: var(--edge); }
 @media (min-width: 901px) {
@@ -74,10 +73,3 @@
 .work__list { row-gap: calc(clamp(30px, 30px + 18 * (100vw - 402px) / 1038, 48px) + var(--gx) * 48 / 1440); }
 .work__list li { width: min(calc(928 * var(--px)), 100%); }
 @media (min-width: 601px) { .work__pic { aspect-ratio: 928 / 610; } }   /* phones keep her 354 × 242 */
-
-/* footer: 120 under the projects, the line 30/34, 12 to the email (104/102,
-   across the column), the rest as before */
-.foot { padding-top: calc(120 * var(--px)); }
-.foot__say { max-width: calc(760 * var(--px)); font-size: calc(clamp(16px, 16px + 14 * (100vw - 402px) / 1038, 30px) + var(--gx) * 30 / 1440); line-height: calc(clamp(20px, 20px + 14 * (100vw - 402px) / 1038, 34px) + var(--gx) * 34 / 1440); }
-.foot__email { margin-top: calc(clamp(12px, 16px - 4 * (100vw - 402px) / 1038, 16px) + var(--gx) * 12 / 1440); font-size: min(7.88cqi, calc(clamp(28px, 28px + 76 * (100vw - 402px) / 1038, 104px) + var(--gx) * 104 / 1440)); line-height: .98; }
-.foot__ghost { font-size: min(7.88cqi, calc(clamp(28px, 28px + 76 * (100vw - 402px) / 1038, 104px) + var(--gx) * 104 / 1440)); line-height: .98; }
