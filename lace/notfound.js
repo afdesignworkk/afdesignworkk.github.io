@@ -4,7 +4,7 @@
 // fluttering about the screen. It shies from the pointer and leaves a short
 // trail of lace; over Back home it flies down and perches on the pill.
 
-import { enter } from './enter.js?v=5';
+import { enter } from './enter.js?v=6';
 import './menu.js?v=3';
 import { butterfly, lace } from './field.js?v=1';
 const { gsap } = window;

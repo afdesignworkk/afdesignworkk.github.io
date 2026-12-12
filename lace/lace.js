@@ -13,8 +13,8 @@
 // the next: it rides up with the first a little, swings out to the side in
 // an arc, and lands on the next.
 import { lace, butterfly, soft, laceMix as mixAt } from './field.js?v=2';
-import { lines } from './lines.js?v=3';
-import { enter as enterPage } from './enter.js?v=5';
+import { lines } from './lines.js?v=4';
+import { enter as enterPage } from './enter.js?v=6';
 import './menu.js?v=3';
 
 const { gsap, Lenis } = window;
@@ -196,6 +196,9 @@ const sayPill = about.querySelector('.about__text .pill');
 if (sayPill && !reduce) gsap.set(sayPill, { opacity: 0, translate: '0 12px' });   // translate, not transform: the hover owns that
 const says = [...about.querySelectorAll('.about__say')];
 lines(says, { after: (p) => { if (p === says[says.length - 1] && sayPill) gsap.to(sayPill, { opacity: 1, translate: '0 0px', duration: .8, ease: 'power3.out', delay: .1, clearProps: 'translate' }); } });
+// the pill goes back once it is off the bottom of the screen, so it follows
+// the last line again the next time you read down
+if (sayPill && !reduce) new IntersectionObserver(([e]) => { if (!e.isIntersecting && e.boundingClientRect.top >= e.rootBounds.bottom) { gsap.killTweensOf(sayPill); gsap.set(sayPill, { opacity: 0, translate: '0 12px' }); } }).observe(sayPill);
 
 // --- the services band ----------------------------------------------------------
 // One big line of the services running across the page. It drifts on its

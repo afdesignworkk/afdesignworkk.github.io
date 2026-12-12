@@ -6,7 +6,7 @@
 // timeout so nothing can stay hidden).
 //   enter({ title, rest, wait })  title: the title (and any line that goes
 //   with it); rest: what comes up after; wait: a promise to start after.
-import { wrap } from './lines.js?v=3';
+import { wrap } from './lines.js?v=4';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const all = (x) => [].concat(x || []).flatMap((t) => (typeof t === 'string' ? [...document.querySelectorAll(t)] : t ? [t] : []));

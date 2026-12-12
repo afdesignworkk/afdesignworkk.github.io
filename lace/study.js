@@ -4,8 +4,8 @@
 // section's text rises in line by line from behind a mask (lines.js), and the
 // rail marks the section you are reading. The pictures simply sit in place.
 
-import { lines } from './lines.js?v=3';
-import { enter } from './enter.js?v=5';
+import { lines } from './lines.js?v=4';
+import { enter } from './enter.js?v=6';
 import './menu.js?v=3';
 const { gsap, Lenis, ScrollTrigger } = window;
 gsap.registerPlugin(ScrollTrigger);
