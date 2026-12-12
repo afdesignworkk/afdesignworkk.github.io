@@ -140,10 +140,14 @@ main { position: relative; z-index: 2; }
 .st-928 .st-sec h2 { margin-bottom: calc(clamp(24px, 32px - 8 * (100vw - 402px) / 1038, 32px) + var(--gx) * 24 / 1440); font-size: calc(clamp(40px, 40px + 12 * (100vw - 402px) / 1038, 52px) + var(--gx) * 52 / 1440); line-height: calc(clamp(34px, 34px + 22 * (100vw - 402px) / 1038, 56px) + var(--gx) * 56 / 1440); }
 .st-928 .st-pics--bento { grid-template-columns: 574fr 338fr; gap: calc(16 * var(--px)); aspect-ratio: 928 / 610; }
 .st-928 .st-pics--flip { grid-template-columns: 338fr 574fr; }
-/* the Spacebring admin case (902:216, body.st-adm): the line 70/64 and the
-   facts 104 / 172 / 104 / 145 wide, 134 apart */
-.st-adm .st-top h1 { font-size: calc(clamp(40px, 40px + 30 * (100vw - 402px) / 1038, 70px) + var(--gx) * 70 / 1440); line-height: calc(clamp(36.6px, 36.6px + 27.4 * (100vw - 402px) / 1038, 64px) + var(--gx) * 64 / 1440); }
-@media (min-width: 901px) { .st-adm .st-facts { grid-template-columns: 104fr 172fr 104fr 145fr; column-gap: 14.44%; margin-top: calc(36 * var(--px)); } }   /* her line box is 140 tall: the facts stay level with the index */
+/* the Spacebring cases, admin (902:216, body.st-adm) and marketing
+   (1057:18189, body.st-mkt): the line 70/64 in a 140 box, so the facts sit
+   36 under it, level with the index; admin facts 104 / 172 / 104 / 145 wide,
+   134 apart, marketing 104 / 208 / 104 / 104, 136 apart */
+.st-adm .st-top h1, .st-mkt .st-top h1 { font-size: calc(clamp(40px, 40px + 30 * (100vw - 402px) / 1038, 70px) + var(--gx) * 70 / 1440); line-height: calc(clamp(36.6px, 36.6px + 27.4 * (100vw - 402px) / 1038, 64px) + var(--gx) * 64 / 1440); }
+@media (min-width: 901px) { .st-adm .st-facts { grid-template-columns: 104fr 172fr 104fr 145fr; column-gap: 14.44%; }
+  .st-adm .st-facts, .st-mkt .st-facts { margin-top: calc(36 * var(--px)); }
+  .st-mkt .st-facts { grid-template-columns: 104fr 208fr 104fr 104fr; column-gap: 14.655%; } }
 @media (max-width: 1279px) { .st-928 .st-main, .st-928 .st-rail { max-width: 928px; } }
 @media (max-width: 600px) {
   .st-928 .st-pics--bento { grid-template-columns: 1fr 1fr; aspect-ratio: auto; }
