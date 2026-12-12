@@ -124,3 +124,26 @@ main { position: relative; z-index: 2; }
   .st-pics--flip .st-tile:first-child { order: 1; }
   .st-next__n { line-height: 1.2; }
 }
+
+/* her 2026-12 revision of 868:1071 (Jeff.Q, body.st-928): the column 928
+   wide, 20 from the screen's edges (chrome.css), the line 76/70, headings
+   52/56 with 24 under them, 100 between every block, tiles 928 × 610 and
+   groups of 574 beside two 338 × 297 with 16 between them; the next project
+   row 28 in from the column. The other case pages keep the rules above. */
+.st-928 .st { grid-template-columns: minmax(0, 1fr) min(calc(928 * var(--px)), 100%) minmax(0, 1fr); padding: calc(clamp(142px, 142px + 4 * (100vw - 402px) / 1038, 146px) + var(--gx) * 146 / 1440) var(--edge) 0; }
+.st-928 .st-toc { margin-top: calc(128 * var(--px)); }
+.st-928 .st-toc li { display: flex; }   /* each row exactly 20 tall: 28 apart, level with the facts */
+.st-928 .st-top h1 { font-size: calc(clamp(40px, 40px + 36 * (100vw - 402px) / 1038, 76px) + var(--gx) * 76 / 1440); line-height: calc(clamp(36.6px, 36.6px + 33.4 * (100vw - 402px) / 1038, 70px) + var(--gx) * 70 / 1440); }
+.st-928 .st-facts { column-gap: 15.948%; }
+.st-928 .st-hero, .st-928 .st-pics--one .st-tile { aspect-ratio: 928 / 610; }
+.st-928 .st-pics, .st-928 .st-sec { margin-top: calc(clamp(72px, 72px + 28 * (100vw - 402px) / 1038, 100px) + var(--gx) * 100 / 1440); }
+.st-928 .st-sec h2 { margin-bottom: calc(clamp(24px, 32px - 8 * (100vw - 402px) / 1038, 32px) + var(--gx) * 24 / 1440); font-size: calc(clamp(40px, 40px + 12 * (100vw - 402px) / 1038, 52px) + var(--gx) * 52 / 1440); line-height: calc(clamp(34px, 34px + 22 * (100vw - 402px) / 1038, 56px) + var(--gx) * 56 / 1440); }
+.st-928 .st-pics--bento { grid-template-columns: 574fr 338fr; gap: calc(16 * var(--px)); aspect-ratio: 928 / 610; }
+.st-928 .st-pics--flip { grid-template-columns: 338fr 574fr; }
+@media (min-width: 901px) { .st-928 .st-next { margin-left: calc(28 * var(--px)); margin-right: calc(28 * var(--px)); } }
+@media (max-width: 1279px) { .st-928 .st-main, .st-928 .st-rail { max-width: 928px; } }
+@media (max-width: 600px) {
+  .st-928 .st-pics--bento { grid-template-columns: 1fr 1fr; aspect-ratio: auto; }
+  .st-928 .st-pics--bento .st-tile { aspect-ratio: 338 / 297; }
+  .st-928 .st-pics--bento .st-tile:first-child { aspect-ratio: 574 / 610; }
+}
