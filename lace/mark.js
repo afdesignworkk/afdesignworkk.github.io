@@ -21,6 +21,7 @@ const ctx = cv.getContext('2d');
 const S = 4;                                     // mask pixels a cell
 const mask = document.createElement('canvas'), m = mask.getContext('2d', { willReadFrequently: true });
 let cols = 0, rows = 0, c = 8, dpr = 1, W = 0, H = 0;
+let ox = 0, oy = 0, cc = 8;                      // where the dots are drawn: fitted to the column (her 732:246, 2026-12-12)
 let base, cur;                                   // letter cover, shown value
 let intro = reduce ? 1 : 0, seen = false;          // the word rises in, row by row, when it comes into view
 const P = { x: -1e4, y: -1e4, on: false };
@@ -38,8 +39,6 @@ function size() {
   // every row of dots shows (her 732:246: 138 tall at 1440), the last at the page's foot
   rows = Math.ceil((cap * .8 + fs * .06) / c);
   H = Math.round(rows * c + c * .4);
-  box.style.height = H + 'px';
-  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
   // the mask: the word, blurred a little, read once per cell
   mask.width = cols * S; mask.height = rows * S;
   const k = S / c;
@@ -57,21 +56,36 @@ function size() {
     base[n] = d[((j * S + S / 2) * mask.width + i * S + S / 2) * 4 + 3] / 255;
     cur[n] = intro >= 1 ? base[n] : 0;
   }
+  // her 732:246: the outer dots touch the column's sides and the box's top;
+  // the box ends at the lowest dots, the page's foot
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const v = base[j * cols + i];
+    if (v < .03) continue;
+    const r = c * (v > .5 ? .1 + .28 * Math.max(0, 1 - Math.abs(v - .5) * 2) : .06 + .32 * v * 2 * .9);
+    const x = (i + .5) * c, y = (j + .5) * c;
+    x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r);
+  }
+  const fit = x1 > x0 ? W / (x1 - x0) : 1;
+  cc = c * fit; ox = -x0 * fit; oy = -y0 * fit;
+  H = x1 > x0 ? Math.round((y1 - y0) * fit) : H;
+  box.style.height = H + 'px';
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
   wake();
 }
 
 
 function frame(dt) {
   const f = dt * 60, ku = 1 - Math.pow(.7, f), kd = 1 - Math.pow(.95, f);
-  const R = c * 9;                               // the butterfly's reach
+  const R = cc * 9;                              // the butterfly's reach
   let busy = intro < 1;
   if (seen && intro < 1) intro = Math.min(1, intro + dt / 1.4);
   for (let j = 0; j < rows; j++) {
-    const cy = (j + .5) * c;
+    const cy = oy + (j + .5) * cc;
     // rows rise in from the bottom of the word
     const show = intro >= 1 ? 1 : Math.min(1, Math.max(0, (intro * 1.4 - (1 - j / rows) * .4) / 1));
     for (let i = 0; i < cols; i++) {
-      const n = j * cols + i, cx = (i + .5) * c;
+      const n = j * cols + i, cx = ox + (i + .5) * cc;
       let t = base[n] * show;
       if (P.on) {
         const dd = Math.hypot(cx - P.x, cy - P.y);
@@ -89,7 +103,7 @@ function frame(dt) {
 function draw() {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  soft(ctx, cur, cols, rows, { x: 0, y: 0, c }, getComputedStyle(foot).color || '#1b1b1b');
+  soft(ctx, cur, cols, rows, { x: ox, y: oy, c: cc }, getComputedStyle(foot).color || '#1b1b1b');
   ctx.globalCompositeOperation = 'source-over';
 }
 
