@@ -53,7 +53,7 @@
     grid-template-columns: auto minmax(0, calc(574 * var(--px)));
     justify-content: space-between; column-gap: calc(80 * var(--px));
   }
-  .deck { margin-left: 0; margin-bottom: calc(46 * var(--px)); scale: 1.1; transform-origin: 0 0; }
+  .deck { margin-left: 0; margin-bottom: calc(46 * var(--px)); scale: 1.1437; transform-origin: 0 0; }   /* her 732:246: the front print 374 wide */
   .about--deck .about__text { display: flex; flex-direction: column; align-items: flex-start; gap: calc(24 * var(--px)); align-self: center; }
 }
 
