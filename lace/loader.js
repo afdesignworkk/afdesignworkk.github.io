@@ -2,7 +2,8 @@
 // script at the top of <body>: on the first visit of a session it lays a
 // cream sheet over the page, holds the page still and runs the progress
 // (about 2.6 s, never 100 % before the page and its fonts have loaded);
-// flight.js draws the butterfly. Skipped on later visits in the same session,
+// flight.js draws the butterfly. Played again on a reload; skipped on later
+// visits in the same session,
 // on links to a part of the page (#work …) and with reduced motion.
 // LOADER.on(fn) gets 0…1; LOADER.done resolves at 100 %; LOADER.finish(mode)
 // releases the page's own intro ('instant' = the butterfly already perched).
@@ -10,6 +11,8 @@
   const html = document.documentElement;
   let seen = false;
   try { seen = sessionStorage.getItem('af-loader') === '1'; sessionStorage.setItem('af-loader', '1'); } catch (e) { /* storage off: show it */ }
+  // a reload plays it again (her request, 2026-12-12); coming back from another page doesn't
+  try { if ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload') seen = false; } catch (e) { /* old browser: as before */ }
   if (seen || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) { window.__loaded = Promise.resolve('soft'); return; }
 
   const ld = document.createElement('div');

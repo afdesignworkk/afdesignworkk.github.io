@@ -1,9 +1,10 @@
 // The footer's wordmark: her name across the whole page, cropped by its
-// bottom edge, printed in the butterfly's lace dots (field.js lace: round dots
-// on a lattice, tiny at the letters' edges, overlapping inside and cut into
-// lace where they overlap). The pointer is a small butterfly passing over: the
+// bottom edge, printed in the hero butterfly's dots (field.js soft: full round
+// dots along the letters' edges, fine dots inside; 2026-12-12, was lace). The pointer is a small butterfly passing over: the
 // dots under it swell and the lattice shows faintly round it, growing fast
 // and settling slowly, so it leaves a trail. Hover only: no click effect.
+
+import { soft } from './field.js?v=2';
 
 const foot = document.querySelector('.foot');
 const WORD = 'Anna Fesenko';
@@ -88,13 +89,8 @@ function frame(dt) {
 function draw() {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.globalCompositeOperation = 'xor'; ctx.fillStyle = getComputedStyle(foot).color || '#1b1b1b';
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-    const v = cur[j * cols + i];
-    if (v < .03) continue;
-    const r = c * (v < .5 ? .06 + v * .54 : .33 + (v - .5) * .84);
-    ctx.beginPath(); ctx.arc((i + .5) * c, (j + .5) * c, r, 0, 6.2832); ctx.fill();
-  }
+  soft(ctx, cur, cols, rows, { x: 0, y: 0, c }, getComputedStyle(foot).color || '#1b1b1b');
+  ctx.globalCompositeOperation = 'source-over';
 }
 
 // run only while something moves
