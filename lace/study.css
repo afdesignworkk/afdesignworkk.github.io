@@ -117,10 +117,13 @@ main { position: relative; z-index: 2; }
   .st-pics--bento, .st-pics--flip { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; aspect-ratio: auto; }
   .st-pics--bento .st-tile { aspect-ratio: 292 / 268; }
   .st-pics--bento .st-tile:first-child { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 502 / 560; }
-  /* her phone case (1146:12551): 72 between blocks, 40/34 headings with 32
-     under them, 20/24 text, corners 16, 16 between pictures; the answering
-     group shows its two small pictures above the large one */
-  .st-facts { row-gap: 24px; }
+  /* her phone case (1146:12551): All projects 112 from the top, the line 40/36
+     across the column with the facts 26 under it in two columns of 173, 16
+     and 24 apart; 72 between
+     blocks, 40/34 headings with 24 under them, 20/24 text, corners 16, 16
+     between pictures; the answering group shows its two small pictures
+     above the large one */
+  .st-facts { gap: 24px 16px; }
   .st-pics--flip .st-tile:first-child { order: 1; }
   .st-next__n { line-height: 1.2; }
 }
@@ -150,6 +153,11 @@ main { position: relative; z-index: 2; }
   .st-mkt .st-facts { grid-template-columns: 104fr 208fr 104fr 104fr; column-gap: 14.655%; } }
 @media (max-width: 1279px) { .st-928 .st-main, .st-928 .st-rail { max-width: 928px; } }
 @media (max-width: 600px) {
+  .st-928 .st { padding-top: 112px; }
+  body.st-page .st-top h1 { line-height: 36px; }   /* her 1146:12551: 40/36 across the column */
+  body.st-page .st-facts { margin-top: 26px; }
+  .st-928 .st-facts { column-gap: 16px; }
+  .st-928 .st-sec h2 { margin-bottom: 24px; }
   .st-928 .st-pics--bento { grid-template-columns: 1fr 1fr; aspect-ratio: auto; }
   .st-928 .st-pics--bento .st-tile { aspect-ratio: 338 / 297; }
   .st-928 .st-pics--bento .st-tile:first-child { aspect-ratio: 574 / 610; }

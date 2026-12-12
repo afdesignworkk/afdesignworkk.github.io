@@ -4,12 +4,12 @@
 :root { --edge: calc(20 * var(--px)); }
 
 /* header: 20 from the sides, 30 from the top on desktop (50 on phones) */
-.top { left: var(--edge); right: var(--edge); top: calc(clamp(30px, 50px - 20 * (100vw - 402px) / 1038, 50px) + var(--gx) * 30 / 1440); }
+.top { left: var(--edge); right: var(--edge); top: calc(clamp(30px, 32px - 2 * (100vw - 402px) / 1038, 32px) + var(--gx) * 30 / 1440); }   /* the name 32 from the top on her phone frames, 30 at 1440 */
 @media (max-width: 520px) {
   .drop__panel { width: min(330px, calc(100vw - 2 * var(--edge) + 24px)); }
 }
 @media (max-width: 600px) {
-  .top nav { width: calc(100vw - 2 * var(--edge)); }
+  .top nav { top: calc(100% + 38px); width: calc(100vw - 2 * var(--edge)); }   /* the menu 90 from the top (her 1157:12656) */
 }
 
 /* footer: 20 from the sides, 120 under the page, the line 30/34, 12 to the
@@ -20,3 +20,9 @@
 .foot__say { max-width: calc(760 * var(--px)); font-size: calc(clamp(16px, 16px + 14 * (100vw - 402px) / 1038, 30px) + var(--gx) * 30 / 1440); line-height: calc(clamp(20px, 20px + 14 * (100vw - 402px) / 1038, 34px) + var(--gx) * 34 / 1440); }
 .foot__email { letter-spacing: -.02em; margin-top: calc(clamp(12px, 16px - 4 * (100vw - 402px) / 1038, 16px) + var(--gx) * 12 / 1440); font-size: min(7.88cqi, calc(clamp(28px, 28px + 76 * (100vw - 402px) / 1038, 104px) + var(--gx) * 104 / 1440)); line-height: .98; }
 .foot__ghost { letter-spacing: -.02em; font-size: min(7.88cqi, calc(clamp(28px, 28px + 76 * (100vw - 402px) / 1038, 104px) + var(--gx) * 104 / 1440)); line-height: .98; }
+
+/* her phone frames (1131:10079, 1146:12551): the email 28/30, Copy email 25 under it */
+@media (max-width: 600px) {
+  .foot__email { line-height: 1.0714; }
+  .foot__copy { margin-top: 25px; }
+}

@@ -41,12 +41,17 @@ html.pg { scrollbar-gutter: auto; }      /* it never scrolls: no empty scrollbar
   .pg:not(.grabbing) .piece:hover .piece__cap { opacity: 1; transform: none; }
 }
 
-/* phone (her 1151:12697): the line 40/36 in the 354 px column, wrapping by
-   itself and 42 px higher than before, the hint 16 px under it, the pieces'
-   corners 8 */
+/* phone (her 1151:12697): the line 40/36 in the 362 px column, wrapping by
+   itself, 383 from the top, the hint 16 px under it, the pieces' corners 8 */
 @media (max-width: 600px) {
-  .board__title { left: calc(720px * var(--u) - 177px); top: calc(456px * var(--u) - 42px); width: 354px; font-size: 40px; line-height: 36px; }
+  .board__title { left: calc(720px * var(--u) - 181px); top: calc(456px * var(--u) - 58px); width: 362px; font-size: 40px; line-height: 36px; }
   .board__title > span { display: inline; }
-  .board__hint { top: calc(456px * var(--u) + 82px); }
+  .board__hint { top: calc(456px * var(--u) + 66px); }
+  /* the start view as she arranged it on the phone (2026-12-12): some pieces
+     sit a little left or right of the desktop layout scaled down */
+  .piece { margin-left: calc(var(--mx, 0) * 1px); }
+  .piece:nth-of-type(1) { --mx: -22; } .piece:nth-of-type(2) { --mx: 6; } .piece:nth-of-type(3) { --mx: -47; }
+  .piece:nth-of-type(4) { --mx: 6; } .piece:nth-of-type(5) { --mx: 33; } .piece:nth-of-type(6) { --mx: -24; }
+  .piece:nth-of-type(7) { --mx: 2; } .piece:nth-of-type(8) { --mx: 2; } .piece:nth-of-type(9) { --mx: 3; }
   .piece img { border-radius: 8px; }
 }
