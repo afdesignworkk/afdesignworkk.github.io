@@ -23,8 +23,9 @@ function size() {
   // at 1440, then growing with the screen up to 1920
   B.u = W <= 402 ? .6 : W <= 1440 ? .6 + .4 * (W - 402) / 1038 : Math.min(1.333, W / 1440);
   root.style.setProperty('--u', B.u);
+  hint.style.top = `${title.offsetTop + title.offsetHeight + 16}px`;   // 16 under the line, however many lines it takes
   // the home page's dot pitch (its hero butterfly is 40 cells: lace.js heroW)
-  const side = Math.min(100, Math.max(24, 24 + 76 * (W - 402) / 1038));
+  const side = W <= 900 ? 20 : Math.min(100, Math.max(24, 24 + 76 * (W - 402) / 1038));   // as lace.js heroW
   const bw = W <= 900 ? Math.min(W - 2 * side, 460) : Math.min(W * .472, H * .756);
   B.pitch = bw / 40;
   dots.style.setProperty('--pitch', `${B.pitch}px`);
@@ -50,6 +51,7 @@ function paint() {
 size(); home(); paint();
 // a resize (or a turned tablet) keeps the same spot of the board in the middle
 let lastW = innerWidth, lastH = innerHeight;
+document.fonts.ready.then(() => { hint.style.top = `${title.offsetTop + title.offsetHeight + 16}px`; });   // once the face is in, the line's real height
 addEventListener('resize', () => { const cx = (lastW / 2 - B.x) / B.u, cy = (lastH / 2 - B.y) / B.u; size(); lastW = innerWidth; lastH = innerHeight; B.x = innerWidth / 2 - cx * B.u; B.y = innerHeight / 2 - cy * B.u; paint(); });
 
 // --- dragging -----------------------------------------------------------------

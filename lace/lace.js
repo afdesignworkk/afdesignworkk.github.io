@@ -41,7 +41,7 @@ const onWidth = (fn) => { let w = innerWidth, h = fullH(); addEventListener('res
 // tablets the column, up to 460 (her 1131:10079; lace.css .hero --bw), on
 // wider screens her desktop size
 function heroW(W, H) {
-  const side = W <= 600 ? 20 : Math.min(100, Math.max(24, 24 + 76 * (W - 402) / 1038));   // phone: 20 (her 1131:10079)
+  const side = W <= 900 ? 20 : Math.min(100, Math.max(24, 24 + 76 * (W - 402) / 1038));   // stacked (phone, her 1131:10079, and tablets): 20
   return W <= 900 ? Math.min(W - 2 * side, 460) : Math.min(W * .472, H * .756);
 }
 function size() {

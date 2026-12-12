@@ -3,7 +3,7 @@
    to the screen's edge, 20 from it. */
 :root { --edge: calc(20 * var(--px)); }
 
-/* header: 20 from the sides, 30 from the top on desktop (50 on phones) */
+/* header: 20 from the sides, 30 from the top on desktop, 32 on phones */
 .top { left: var(--edge); right: var(--edge); top: calc(clamp(30px, 32px - 2 * (100vw - 402px) / 1038, 32px) + var(--gx) * 30 / 1440); }   /* the name 32 from the top on her phone frames, 30 at 1440 */
 @media (max-width: 520px) {
   .drop__panel { width: min(330px, calc(100vw - 2 * var(--edge) + 24px)); }
@@ -18,11 +18,9 @@
 .foot { padding-left: var(--edge); padding-right: var(--edge); }
 .foot { padding-top: calc(clamp(120px, 120px + 40 * (100vw - 402px) / 1038, 160px) + var(--gx) * 160 / 1440); }   /* 160 above the footer on every page at 1440 (her frames) */
 .foot__say { max-width: calc(760 * var(--px)); font-size: calc(clamp(16px, 16px + 14 * (100vw - 402px) / 1038, 30px) + var(--gx) * 30 / 1440); line-height: calc(clamp(20px, 20px + 14 * (100vw - 402px) / 1038, 34px) + var(--gx) * 34 / 1440); }
-.foot__email { letter-spacing: -.02em; margin-top: calc(clamp(12px, 16px - 4 * (100vw - 402px) / 1038, 16px) + var(--gx) * 12 / 1440); font-size: min(7.88cqi, calc(clamp(28px, 28px + 76 * (100vw - 402px) / 1038, 104px) + var(--gx) * 104 / 1440)); line-height: .98; }
-.foot__ghost { letter-spacing: -.02em; font-size: min(7.88cqi, calc(clamp(28px, 28px + 76 * (100vw - 402px) / 1038, 104px) + var(--gx) * 104 / 1440)); line-height: .98; }
+.foot__email { letter-spacing: -.02em; margin-top: calc(clamp(12px, 16px - 4 * (100vw - 402px) / 1038, 16px) + var(--gx) * 12 / 1440); font-size: min(7.88cqi, calc(clamp(28px, 28px + 76 * (100vw - 402px) / 1038, 104px) + var(--gx) * 104 / 1440)); line-height: calc(clamp(30px, 30px + 72 * (100vw - 402px) / 1038, 102px) + var(--gx) * 102 / 1440); }
+.foot__ghost { letter-spacing: -.02em; font-size: min(7.88cqi, calc(clamp(28px, 28px + 76 * (100vw - 402px) / 1038, 104px) + var(--gx) * 104 / 1440)); line-height: calc(clamp(30px, 30px + 72 * (100vw - 402px) / 1038, 102px) + var(--gx) * 102 / 1440); }
 
-/* her phone frames (1131:10079, 1146:12551): the email 28/30, Copy email 25 under it */
-@media (max-width: 600px) {
-  .foot__email { line-height: 1.0714; }
-  .foot__copy { margin-top: 25px; }
-}
+/* the email 28/30 with Copy email 25 under it on her phone frames, 104/102
+   and 24 at 1440, sliding between */
+.foot__copy { margin-top: calc(clamp(24px, 25px - (100vw - 402px) / 1038, 25px) + var(--gx) * 24 / 1440); }

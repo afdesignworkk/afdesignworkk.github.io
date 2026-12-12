@@ -18,10 +18,11 @@ html.pg { scrollbar-gutter: auto; }      /* it never scrolls: no empty scrollbar
   mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 20%, rgba(0, 0, 0, .45) 100%); }
 .board__layer { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
 
-.board__title { position: absolute; left: calc(256px * var(--u)); top: calc(456px * var(--u)); width: calc(928px * var(--u)); margin: 0;
-  font-weight: 500; font-size: calc(70px * var(--u)); line-height: .914; letter-spacing: -.02em; text-align: center; }
+.board__title { --tw: min(928px * var(--u), 100vw - 40px); --f: clamp(0px, (1440px - 100vw) / 1038, 1px);   /* --f: 1px on her phone frame (402), 0 from 1440 */
+  position: absolute; left: calc(720px * var(--u) - var(--tw) / 2); top: calc(456px * var(--u) - 58 * var(--f)); width: var(--tw); margin: 0;
+  font-weight: 500; font-size: calc(70px * var(--u) - 2 * var(--f)); line-height: .914; letter-spacing: -.02em; text-align: center; }
 .board__title > span { display: block; }
-.board__hint { position: absolute; left: calc(492px * var(--u)); top: calc(600px * var(--u)); width: calc(456px * var(--u)); margin: 0;
+.board__hint { position: absolute; left: calc(492px * var(--u)); top: calc(600px * var(--u)); width: calc(456px * var(--u)); margin: 0;   /* top: 16 under the line, set by play.js */
   text-align: center; color: var(--mute); }
 
 /* a piece: the work with soft corners, flat on the table; on hover it lifts
@@ -42,16 +43,18 @@ html.pg { scrollbar-gutter: auto; }      /* it never scrolls: no empty scrollbar
 }
 
 /* phone (her 1151:12697): the line 40/36 in the 362 px column, wrapping by
-   itself, 383 from the top, the hint 16 px under it, the pieces' corners 8 */
+   itself, 383 from the top (the title rule slides there from her desktop),
+   the hint 16 px under it, the pieces' corners 8 */
 @media (max-width: 600px) {
-  .board__title { left: calc(720px * var(--u) - 181px); top: calc(456px * var(--u) - 58px); width: 362px; font-size: 40px; line-height: 36px; }
+  .board__title { line-height: .9; }   /* 40/36 at 402 */
   .board__title > span { display: inline; }
-  .board__hint { top: calc(456px * var(--u) + 66px); }
-  /* the start view as she arranged it on the phone (2026-12-12): some pieces
-     sit a little left or right of the desktop layout scaled down */
-  .piece { margin-left: calc(var(--mx, 0) * 1px); }
-  .piece:nth-of-type(1) { --mx: -22; } .piece:nth-of-type(2) { --mx: 6; } .piece:nth-of-type(3) { --mx: -47; }
-  .piece:nth-of-type(4) { --mx: 6; } .piece:nth-of-type(5) { --mx: 33; } .piece:nth-of-type(6) { --mx: -24; }
-  .piece:nth-of-type(7) { --mx: 2; } .piece:nth-of-type(8) { --mx: 2; } .piece:nth-of-type(9) { --mx: 3; }
   .piece img { border-radius: 8px; }
 }
+
+/* the start view as she arranged it on the phone (1151:12697): some pieces
+   sit a little left or right of the desktop layout scaled down; the nudge
+   (in px at 402) fades out towards her desktop layout at 1440 */
+.piece { margin-left: calc(var(--mx, 0) * clamp(0px, (1440px - 100vw) / 1038, 1px)); }
+.piece:nth-of-type(1) { --mx: -22; } .piece:nth-of-type(2) { --mx: 6; } .piece:nth-of-type(3) { --mx: -47; }
+.piece:nth-of-type(4) { --mx: 6; } .piece:nth-of-type(5) { --mx: 33; } .piece:nth-of-type(6) { --mx: -24; }
+.piece:nth-of-type(7) { --mx: 2; } .piece:nth-of-type(8) { --mx: 2; } .piece:nth-of-type(9) { --mx: 3; }

@@ -35,7 +35,7 @@ a { color: inherit; text-decoration: none; }
 .veil.on { opacity: 1; }
 .top { position: absolute; z-index: 6; top: calc(clamp(48px, 50px - 2 * (100vw - 402px) / 1038, 50px) + var(--gx) * 48 / 1440); left: var(--side); right: var(--side); display: flex; justify-content: space-between; }
 .clock { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.top nav { display: flex; gap: 30px; }
+.top nav { display: flex; gap: clamp(14px, 14px + 16 * (100vw - 601px) / 839, 30px); }   /* 30 at 1440, closing up to 14 on tablets */
 
 /* Projects: a dark panel that drops from the menu, in the ink of the About me
    pill. The word becomes a small pill while it is open. JS reveals it (from
@@ -205,7 +205,7 @@ body.on-ink .veil { background: linear-gradient(var(--ink) 50%, rgba(27, 27, 27,
    (1131:10079): the butterfly at the top, as wide as the column up to 460,
    the line and the intro under it */
 @media (max-width: 900px) {
-  .top nav { gap: 14px; } .clock { display: none; }
+  .clock { display: none; }
   .hero { --bw: min(100vw - 2 * var(--side), 460px); height: auto; min-height: 0; padding: calc(217px + var(--bw) * .774) var(--side) 0; }
   .hero .perch { top: calc(145px + var(--bw) * .387); }
   .line, .intro { position: relative; left: auto; right: auto; top: auto; bottom: auto; }

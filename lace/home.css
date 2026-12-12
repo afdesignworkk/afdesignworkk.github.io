@@ -29,8 +29,10 @@
   .intro { left: max(58.61%, calc(100% - var(--edge) - 536 * var(--px))); bottom: calc(44 * var(--px)); max-width: none; }
   .hero .perch { top: 44.15%; }
 }
-@media (min-width: 601px) and (max-width: 900px) {
-  .line { max-width: 10em; font-size: clamp(40px, 5.278vw, 101.33px); line-height: .921; }
+/* stacked hero (up to 900): her phone line 40/34, growing with the screen
+   once 5.278vw passes 40 (at 758) and opening to her desktop 70 line */
+@media (max-width: 900px) {
+  .line { max-width: 10em; font-size: max(min(40px, 9.95vw), 5.278vw); line-height: max(.85em, calc(clamp(34px, 34px + 36 * (100vw - 402px) / 1038, 70px) + var(--gx) * 70 / 1440)); }
 }
 
 /* services: 52/56, 81 under the hero, the dots 62 × 40 */
@@ -44,7 +46,7 @@
    406 of her frame), the three lines (30/34, 24 apart) and the pill 24
    under them in a 574 column ending 138 from the right, centred on the
    prints' height */
-.about__say { font-size: calc(clamp(28px, 28px + 2 * (100vw - 402px) / 1038, 30px) + var(--gx) * 30 / 1440); line-height: 1.134; }
+.about__say { font-size: calc(clamp(28px, 28px + 2 * (100vw - 402px) / 1038, 30px) + var(--gx) * 30 / 1440); }
 .about--deck .about__text { row-gap: calc(24 * var(--px)); }
 @media (min-width: 901px) {
   .about--deck {
@@ -65,15 +67,20 @@
 .work__list li { width: min(calc(928 * var(--px)), 100%); }
 .work__pic { aspect-ratio: 928 / 610; }   /* her phone frame too: 362 × 238 */
 
-/* phone, her 1131:10079: 20 from the edges everywhere; the butterfly as wide
-   as the column (362), 111 from the top, the line 461; the services 72 under
+/* phone (her 1131:10079) and on up to 900 while the page is one column: 20
+   from the edges everywhere; the butterfly as wide as the column (362 on her
+   phone, up to 460), 111 from the top, the line 461; the services 72 under
    the intro; the prints 72 under them, drawn 1.0324x (the front one 338
-   wide), the three lines 28/30 48 under the prints; cards 362 x 238 */
-@media (max-width: 600px) {
+   wide), the three lines 48 under the prints; cards 928:610 */
+@media (max-width: 900px) {
   .hero { --bw: min(100vw - 2 * var(--edge), 460px); padding-top: calc(181px + var(--bw) * .774); }
+  .intro { max-width: calc(536 * var(--px)); }   /* her desktop intro width, so a wide tablet keeps a readable line */
   .hero .perch { top: calc(115px + var(--bw) * .387); }
   .about, .work { padding-left: var(--edge); padding-right: var(--edge); }
-  .about--deck { padding-top: 72px; row-gap: 48px; }
+  .about--deck { row-gap: 48px; }
   .deck { scale: 1.0324; transform-origin: 0 0; margin-bottom: 7px; }
-  .about__say { line-height: 1.0714; }
 }
+/* the prints 72 under the services on her phone, 120 at 1440; the three
+   lines 28/30 there, 30/34 at 1440 */
+.about--deck { padding-top: calc(clamp(72px, 72px + 48 * (100vw - 402px) / 1038, 120px) + var(--gx) * 120 / 1440); }
+.about__say { line-height: calc(clamp(30px, 30px + 4 * (100vw - 402px) / 1038, 34px) + var(--gx) * 34 / 1440); }

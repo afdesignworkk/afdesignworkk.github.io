@@ -33,7 +33,7 @@ main { position: relative; z-index: 2; }
 /* the line (70/64), and 24 under it four facts spread across the column */
 .st-top h1 { margin: 0; font-weight: 500; font-size: clamp(40px, 4.861vw, 93.33px); line-height: .914; letter-spacing: -.02em; }
 /* her columns: 104, 172, 104, 104 with even gaps between them */
-.st-facts { display: grid; grid-template-columns: 104fr 172fr 104fr 104fr; column-gap: 13.61%; margin: calc(24 * var(--px)) 0 0; white-space: nowrap; }
+.st-facts { display: grid; grid-template-columns: 104fr 172fr 104fr 104fr; column-gap: 13.61%; margin: calc(clamp(24px, 26px - 2 * (100vw - 402px) / 1038, 26px) + var(--gx) * 24 / 1440) 0 0; white-space: nowrap; }   /* 26 under the line on her phone frame, 24 at 1440 */
 .st-facts dt { color: var(--mute); }
 .st-facts dd { margin: 4px 0 0; }
 .cs-out { display: inline-flex; align-items: center; gap: 6px;
@@ -107,24 +107,25 @@ main { position: relative; z-index: 2; }
   .st-toc { display: none; }
 }
 @media (max-width: 900px) {
-  .st-facts { grid-template-columns: 1fr 1fr; gap: 20px 24px; white-space: normal; }
+  .st-facts, .st-928 .st-facts { grid-template-columns: 1fr 1fr; gap: 24px 16px; white-space: normal; }   /* two columns, as on her phone frame, up to 900 */
   .st-hero:not(.st-hero--full) img { width: 84%; }   /* a whole-mockup hero keeps filling its tile */
+  /* the picture groups stack as on her phone frame while the column is one
+     column (the facts in two): the large picture across, the two small ones
+     side by side; the answering group shows its two small ones first */
+  .st-pics--bento, .st-pics--flip { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; aspect-ratio: auto; }
+  .st-pics--bento .st-tile { aspect-ratio: 292 / 268; }
+  .st-pics--bento .st-tile:first-child { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 502 / 560; }
+  .st-pics--flip .st-tile:first-child { order: 1; }
 }
 @media (max-width: 600px) {
   /* a long name wraps on a phone, so it does not roll there */
   .st-next__n { height: auto; }
   .st-next__n i { text-shadow: none; transform: none !important; }
-  .st-pics--bento, .st-pics--flip { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; aspect-ratio: auto; }
-  .st-pics--bento .st-tile { aspect-ratio: 292 / 268; }
-  .st-pics--bento .st-tile:first-child { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 502 / 560; }
   /* her phone case (1146:12551): All projects 112 from the top, the line 40/36
      across the column with the facts 26 under it in two columns of 173, 16
      and 24 apart; 72 between
      blocks, 40/34 headings with 24 under them, 20/24 text, corners 16, 16
-     between pictures; the answering group shows its two small pictures
-     above the large one */
-  .st-facts { gap: 24px 16px; }
-  .st-pics--flip .st-tile:first-child { order: 1; }
+     between pictures (the groups: up to 900, below) */
   .st-next__n { line-height: 1.2; }
 }
 
@@ -133,31 +134,26 @@ main { position: relative; z-index: 2; }
    52/56 with 24 under them, 100 between every block, tiles 928 × 610 and
    groups of 574 beside two 338 × 297 with 16 between them; the next project
    row as wide as the column, 100 under the last picture. The other case pages keep the rules above. */
-.st-928 .st { grid-template-columns: minmax(0, 1fr) min(calc(928 * var(--px)), 100%) minmax(0, 1fr); padding: calc(clamp(142px, 142px + 4 * (100vw - 402px) / 1038, 146px) + var(--gx) * 146 / 1440) var(--edge) 0; }
+.st-928 .st { grid-template-columns: minmax(0, 1fr) min(calc(928 * var(--px)), 100%) minmax(0, 1fr); padding: calc(clamp(112px, 112px + 34 * (100vw - 402px) / 1038, 146px) + var(--gx) * 146 / 1440) var(--edge) 0; }   /* All projects 112 from the top on her phone frame, 146 at 1440 */
 .st-928 .st-toc { margin-top: calc(128 * var(--px)); }
 .st-928 .st-toc li { display: flex; }   /* each row exactly 20 tall: 28 apart, level with the facts */
-.st-928 .st-top h1 { font-size: calc(clamp(40px, 40px + 36 * (100vw - 402px) / 1038, 76px) + var(--gx) * 76 / 1440); line-height: calc(clamp(36.6px, 36.6px + 33.4 * (100vw - 402px) / 1038, 70px) + var(--gx) * 70 / 1440); }
-.st-928 .st-facts { column-gap: 15.948%; }
+.st-928 .st-top h1 { font-size: calc(clamp(40px, 40px + 36 * (100vw - 402px) / 1038, 76px) + var(--gx) * 76 / 1440); line-height: calc(clamp(36px, 36px + 34 * (100vw - 402px) / 1038, 70px) + var(--gx) * 70 / 1440); }
+@media (min-width: 901px) { .st-928 .st-facts { column-gap: 15.948%; } }
 .st-928 .st-hero, .st-928 .st-pics--one .st-tile { aspect-ratio: 928 / 610; }
 .st-928 .st-pics, .st-928 .st-sec { margin-top: calc(clamp(72px, 72px + 28 * (100vw - 402px) / 1038, 100px) + var(--gx) * 100 / 1440); }
-.st-928 .st-sec h2 { margin-bottom: calc(clamp(24px, 32px - 8 * (100vw - 402px) / 1038, 32px) + var(--gx) * 24 / 1440); font-size: calc(clamp(40px, 40px + 12 * (100vw - 402px) / 1038, 52px) + var(--gx) * 52 / 1440); line-height: calc(clamp(34px, 34px + 22 * (100vw - 402px) / 1038, 56px) + var(--gx) * 56 / 1440); }
+.st-928 .st-sec h2 { margin-bottom: calc(24 * var(--px)); font-size: calc(clamp(40px, 40px + 12 * (100vw - 402px) / 1038, 52px) + var(--gx) * 52 / 1440); line-height: calc(clamp(34px, 34px + 22 * (100vw - 402px) / 1038, 56px) + var(--gx) * 56 / 1440); }
 .st-928 .st-pics--bento { grid-template-columns: 574fr 338fr; gap: calc(16 * var(--px)); aspect-ratio: 928 / 610; }
 .st-928 .st-pics--flip { grid-template-columns: 338fr 574fr; }
 /* the Spacebring cases, admin (902:216, body.st-adm) and marketing
    (1057:18189, body.st-mkt): the line 70/64 in a 140 box, so the facts sit
    36 under it, level with the index; admin facts 104 / 172 / 104 / 145 wide,
    134 apart, marketing 104 / 208 / 104 / 104, 136 apart */
-.st-adm .st-top h1, .st-mkt .st-top h1 { font-size: calc(clamp(40px, 40px + 30 * (100vw - 402px) / 1038, 70px) + var(--gx) * 70 / 1440); line-height: calc(clamp(36.6px, 36.6px + 27.4 * (100vw - 402px) / 1038, 64px) + var(--gx) * 64 / 1440); }
+.st-adm .st-top h1, .st-mkt .st-top h1 { font-size: calc(clamp(40px, 40px + 30 * (100vw - 402px) / 1038, 70px) + var(--gx) * 70 / 1440); line-height: calc(clamp(36px, 36px + 28 * (100vw - 402px) / 1038, 64px) + var(--gx) * 64 / 1440); }
+.st-adm .st-facts, .st-mkt .st-facts { margin-top: calc(clamp(26px, 26px + 10 * (100vw - 402px) / 1038, 36px) + var(--gx) * 36 / 1440); }
 @media (min-width: 901px) { .st-adm .st-facts { grid-template-columns: 104fr 172fr 104fr 145fr; column-gap: 14.44%; }
-  .st-adm .st-facts, .st-mkt .st-facts { margin-top: calc(36 * var(--px)); }
   .st-mkt .st-facts { grid-template-columns: 104fr 208fr 104fr 104fr; column-gap: 14.655%; } }
 @media (max-width: 1279px) { .st-928 .st-main, .st-928 .st-rail { max-width: 928px; } }
-@media (max-width: 600px) {
-  .st-928 .st { padding-top: 112px; }
-  body.st-page .st-top h1 { line-height: 36px; }   /* her 1146:12551: 40/36 across the column */
-  body.st-page .st-facts { margin-top: 26px; }
-  .st-928 .st-facts { column-gap: 16px; }
-  .st-928 .st-sec h2 { margin-bottom: 24px; }
+@media (max-width: 900px) {
   .st-928 .st-pics--bento { grid-template-columns: 1fr 1fr; aspect-ratio: auto; }
   .st-928 .st-pics--bento .st-tile { aspect-ratio: 338 / 297; }
   .st-928 .st-pics--bento .st-tile:first-child { aspect-ratio: 574 / 610; }
