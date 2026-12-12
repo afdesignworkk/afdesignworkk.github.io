@@ -31,7 +31,7 @@ main { position: relative; z-index: 2; }
    chapters, 89 under the opening */
 .ab3-ch { position: relative; z-index: 2; width: min(calc(928 * var(--px)), calc(100% - 2 * var(--side))); margin: calc(clamp(72px, 72px + 28 * (100vw - 402px) / 1038, 100px) + var(--gx) * 100 / 1440) auto 0; }
 .ab3-top + .ab3-ch { margin-top: calc(clamp(20px, 20px + 69 * (100vw - 402px) / 1038, 89px) + var(--gx) * 89 / 1440); }
-.ab3-ch h2 { margin: 0 0 calc(32 * var(--px)); font-weight: 500; font-size: calc(clamp(40px, 40px + 16 * (100vw - 402px) / 1038, 56px) + var(--gx) * 56 / 1440); line-height: calc(clamp(34px, 34px + 26 * (100vw - 402px) / 1038, 60px) + var(--gx) * 60 / 1440); letter-spacing: -.02em; }
+.ab3-ch h2 { margin: 0 0 calc(clamp(24px, 32px - 8 * (100vw - 402px) / 1038, 32px) + var(--gx) * 24 / 1440); font-weight: 500; font-size: calc(clamp(40px, 40px + 12 * (100vw - 402px) / 1038, 52px) + var(--gx) * 52 / 1440); line-height: calc(clamp(34px, 34px + 22 * (100vw - 402px) / 1038, 56px) + var(--gx) * 56 / 1440); letter-spacing: -.02em; }   /* her 830:489: 52/56 with 24 under, as on the case pages */
 .ab3-ch .txt p { margin: 0; color: var(--ink); font-size: calc(clamp(20px, 20px + 10 * (100vw - 402px) / 1038, 30px) + var(--gx) * 30 / 1440); line-height: calc(clamp(24px, 24px + 10 * (100vw - 402px) / 1038, 34px) + var(--gx) * 34 / 1440); letter-spacing: -.02em; }
 .ab3-ch .txt p + p { margin-top: calc(clamp(24px, 24px + 10 * (100vw - 402px) / 1038, 34px) + var(--gx) * 34 / 1440); }
 .ab3-ch .txt a { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size .5s cubic-bezier(.65, 0, .35, 1); }
