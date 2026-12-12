@@ -9,8 +9,7 @@
   --edge: calc(20 * var(--px));
 }
 
-/* the 20 edge: header, hero, loader (the footer's is in foot.css) */
-.top { left: var(--edge); right: var(--edge); }
+/* the 20 edge: hero, loader (header and footer: chrome.css) */
 .ld__name { left: var(--edge); }
 .ld__pct { right: var(--edge); }
 @media (min-width: 901px) {
@@ -20,15 +19,7 @@
 @media (max-width: 900px) {
   .hero { padding-left: var(--edge); padding-right: var(--edge); }
 }
-@media (max-width: 520px) {
-  .drop__panel { width: min(330px, calc(100vw - 2 * var(--edge) + 24px)); }
-}
-@media (max-width: 600px) {
-  .top nav { width: calc(100vw - 2 * var(--edge)); }
-}
 
-/* header: 30 from the top on desktop, 50 on phones as before */
-.top { top: calc(clamp(30px, 50px - 20 * (100vw - 402px) / 1038, 50px) + var(--gx) * 30 / 1440); }
 
 /* hero: the line 76/70, 39 off the bottom; the intro 536 wide, ending at
    the edge under Contact; the butterfly 4% larger on desktop (the perch's

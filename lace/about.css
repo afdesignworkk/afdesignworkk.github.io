@@ -1,7 +1,7 @@
 /* About page (her Figma about-page 830:489, 2026-11-12 revision), on top of
    lace.css: the page dot grid; the opening, her line in the middle of a room
    of cream tiles set at four depths; three chapters in one centred column
-   (56/60 heading, 30/34 text, 818 wide at 1440); the home footer (foot.css). */
+   (56/60 heading, 30/34 text, 928 wide at 1440); the home header and footer (chrome.css). */
 
 .dots { position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background: radial-gradient(circle, rgba(27, 27, 27, .16) 1.1px, transparent 1.6px) 0 0 / 17px 17px;
@@ -27,10 +27,10 @@ main { position: relative; z-index: 2; }
   text-align: center; font-weight: 500; font-size: clamp(40px, 4.861vw, 93.33px); line-height: .914; letter-spacing: -.02em; }
 .ab3-hint { position: absolute; z-index: 2; left: 50%; bottom: calc(48 * var(--px)); margin: 0; transform: translateX(-50%); color: var(--mute); white-space: nowrap; }
 
-/* chapters: one column, 818 wide; the heading 32 over the text, 100 between
-   chapters, 52 under the opening */
-.ab3-ch { position: relative; z-index: 2; width: min(calc(818 * var(--px)), calc(100% - 2 * var(--side))); margin: calc(clamp(72px, 72px + 28 * (100vw - 402px) / 1038, 100px) + var(--gx) * 100 / 1440) auto 0; }
-.ab3-top + .ab3-ch { margin-top: calc(clamp(20px, 20px + 32 * (100vw - 402px) / 1038, 52px) + var(--gx) * 52 / 1440); }
+/* chapters: one column, 928 wide (her 830:489, 2026-12-12); the heading 32 over the text, 100 between
+   chapters, 89 under the opening */
+.ab3-ch { position: relative; z-index: 2; width: min(calc(928 * var(--px)), calc(100% - 2 * var(--side))); margin: calc(clamp(72px, 72px + 28 * (100vw - 402px) / 1038, 100px) + var(--gx) * 100 / 1440) auto 0; }
+.ab3-top + .ab3-ch { margin-top: calc(clamp(20px, 20px + 69 * (100vw - 402px) / 1038, 89px) + var(--gx) * 89 / 1440); }
 .ab3-ch h2 { margin: 0 0 calc(32 * var(--px)); font-weight: 500; font-size: calc(clamp(40px, 40px + 16 * (100vw - 402px) / 1038, 56px) + var(--gx) * 56 / 1440); line-height: calc(clamp(34px, 34px + 26 * (100vw - 402px) / 1038, 60px) + var(--gx) * 60 / 1440); letter-spacing: -.02em; }
 .ab3-ch .txt p { margin: 0; color: var(--ink); font-size: calc(clamp(20px, 20px + 10 * (100vw - 402px) / 1038, 30px) + var(--gx) * 30 / 1440); line-height: calc(clamp(24px, 24px + 10 * (100vw - 402px) / 1038, 34px) + var(--gx) * 34 / 1440); letter-spacing: -.02em; }
 .ab3-ch .txt p + p { margin-top: calc(clamp(24px, 24px + 10 * (100vw - 402px) / 1038, 34px) + var(--gx) * 34 / 1440); }
@@ -49,3 +49,12 @@ main { position: relative; z-index: 2; }
 /* her photos lift off the page a little (830:489, 2026-12-12): the case
    studies' warm grey (75,68,48), three layers, a touch downward */
 .ab3-tile { box-shadow: 0 0 3px rgba(75, 68, 48, .07), 0 4px 20px -2px rgba(75, 68, 48, .09), 0 8px 56px -6px rgba(75, 68, 48, .12); }
+
+/* her 830:489 (2026-12-12) on desktop: the line 37 lower than the middle
+   (its centre at 487 of 900), 692 wide; the hint 11 off the bottom */
+@media (min-width: 901px) {
+  .ab3-top h1 { top: 54.11%; width: min(calc(692 * var(--px)), calc(100% - 2 * var(--side))); }
+  .ab3-hint { bottom: 1.222%; }
+}
+/* "Outside of work" is set without tracking in her frame */
+.ab3-ch[aria-labelledby="h-outside"] .txt p { letter-spacing: 0; }
