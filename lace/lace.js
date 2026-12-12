@@ -164,7 +164,9 @@ function measure() {
     const r = el.getBoundingClientRect(), x = r.left, y = r.top + sy;
     const settle = Math.max(last + 1, Math.min(max, Math.max(0, y - (+el.dataset.at || 0) * innerHeight)));
     last = settle;
-    return { x, y, s: +el.dataset.scale || .5, settle };
+    // her 732:246 (2026-12-12): the hero butterfly 4% larger on desktop
+    const s = (innerWidth > 900 && el.dataset.wide ? +el.dataset.wide : +el.dataset.scale) || .5;
+    return { x, y, s, settle };
   });
 }
 measure(); onWidth(measure); addEventListener('load', () => { placePerch(); measure(); });

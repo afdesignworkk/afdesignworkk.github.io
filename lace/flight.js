@@ -20,6 +20,8 @@ size(); addEventListener('resize', size);
 const side = () => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;width:var(--side)'; el.append(d); const w = d.getBoundingClientRect().width; d.remove(); return w; };
 const pad = side();
 const perch = document.querySelector('.hero .perch');
+// the size it lands at: the hero's (4% larger on desktop, lace.js)
+const S1 = (innerWidth > 900 && perch.dataset.wide ? +perch.dataset.wide : +perch.dataset.scale) || 1;
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));   // the shorter way round
 
 // where it is: x, y (px), s (share of the hero size), rot (radians, 0 = head up)
@@ -74,7 +76,7 @@ gsap.timeline()
   .to(fly, { q: 1, duration: 1.6, ease: 'power2.inOut', onUpdate: () => {
     const q = fly.q, a = (1 - q) * (1 - q), b = 2 * (1 - q) * q, c = q * q;
     B.x = a * p0.x + b * p1.x + c * p2.x; B.y = a * p0.y + b * p1.y + c * p2.y;
-    B.s = .2 + .8 * gsap.parseEase('power2.in')(q);
+    B.s = .2 + (S1 - .2) * gsap.parseEase('power2.in')(q);
     const vx = B.x - prev.x, vy = B.y - prev.y; prev = { x: B.x, y: B.y };
     const heading = Math.atan2(vy, vx) + Math.PI / 2, settle = gsap.utils.clamp(0, 1, (q - .75) / .25);
     const aim = heading + wrap(0 - heading) * settle;             // head up as it lands
