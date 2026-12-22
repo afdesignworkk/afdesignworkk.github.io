@@ -6,7 +6,8 @@
 
 import { lines } from './lines.js?v=4';
 import { enter } from './enter.js?v=6';
-import './menu.js?v=3';
+import './menu.js?v=4';
+import { contact } from './contact.js?v=1';
 const { gsap, Lenis, ScrollTrigger } = window;
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -124,3 +125,6 @@ for (const next of document.querySelectorAll('.st-next')) {
   next.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') go(); });
   next.addEventListener('focus', () => { if (next.matches(':focus-visible')) go(); });
 }
+
+// Contact in the menu goes to this page's footer
+contact(lenis, reduce);

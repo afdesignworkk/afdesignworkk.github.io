@@ -2,7 +2,7 @@
 // menu (the same as on the home page, lace.js).
 
 import { enter } from './enter.js?v=6';
-import './menu.js?v=3';
+import './menu.js?v=4';
 
 const { gsap } = window;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

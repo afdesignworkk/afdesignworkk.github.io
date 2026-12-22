@@ -15,7 +15,8 @@
 import { lace, butterfly, soft, laceMix as mixAt } from './field.js?v=2';
 import { lines } from './lines.js?v=4';
 import { enter as enterPage } from './enter.js?v=6';
-import './menu.js?v=3';
+import './menu.js?v=4';
+import { contact } from './contact.js?v=1';
 
 const { gsap, Lenis } = window;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -691,4 +692,5 @@ tick(); setInterval(tick, 1000);
 // line and the intro float up
 enterPage({ title: ['.hero .line', '.hero .intro'], wait: window.__loaded || Promise.resolve() });
 
-
+// Contact in the menu goes to this page's footer
+contact(lenis, reduce);

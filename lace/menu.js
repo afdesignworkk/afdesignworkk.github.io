@@ -37,6 +37,7 @@ if (btn && nav) {
     else gsap.to(nav, { clipPath: 'inset(0% 0% 100% 0% round 16px)', duration: .3, ease: 'power2.in', onComplete: () => { if (!open) { top.classList.remove('menu-open'); fold(false, true); } gsap.set(nav, { clearProps: 'clipPath' }); } });
   };
   btn.addEventListener('click', () => set(!open));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) set(false); });   // Contact stays on the page: close over it
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { set(false); btn.focus(); } });
   addEventListener('pointerdown', (e) => { if (open && !top.contains(e.target)) set(false); });
   phone.addEventListener('change', () => { if (!phone.matches) { set(false); fold(false, true); gsap.set(list, { clearProps: 'height' }); } });

@@ -4,7 +4,8 @@
 
 import { lines } from './lines.js?v=4';
 import { enter } from './enter.js?v=6';
-import './menu.js?v=3';
+import './menu.js?v=4';
+import { contact } from './contact.js?v=1';
 const { gsap, Lenis, ScrollTrigger } = window;
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -165,3 +166,6 @@ addEventListener('load', () => ScrollTrigger.refresh());
 // the first screen comes in as on every page (enter.js): the menu, then the
 // title and the hint float up while the room fills
 enter({ title: ['.ab3-top h1', '.ab3-hint'] });
+
+// Contact in the menu goes to this page's footer
+contact(lenis, reduce);
