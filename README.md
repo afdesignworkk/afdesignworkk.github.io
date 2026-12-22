@@ -1,6 +1,6 @@
 # AF / DESIGN
 
-Portfolio of **Anna Fesenko**, a UI/UX designer based in Odesa, Ukraine.
+Portfolio of **Anna Fesenko**, a UI/UX & Product designer based in Odesa, Ukraine.
 
 **Live site → [afdesignworkk.github.io](https://afdesignworkk.github.io)**
 
