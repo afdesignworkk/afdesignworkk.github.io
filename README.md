@@ -8,12 +8,16 @@ The site was designed in Figma and built in plain HTML, CSS and JavaScript. Ther
 
 ## Pages
 
-| Page | File | What's on it |
+| Page | Address | File |
 | --- | --- | --- |
-| Home | `index.html` | Hero with the lace butterfly, then About with two polaroids |
-| About | `about.html` | The longer story, a portrait and two rows of travel photographs |
-| Playground | `playground.html` | A board of side projects you drag around, with a full-size view for each piece |
-| Spacebring | `case-spacebring.html` | Case study: the Spacebring admin web app |
+| Home | `/` | `index.html` |
+| About | `/about/` | `about/index.html` |
+| Playground | `/playground/` | `playground/index.html` |
+| Jeff.Q Productions, case study | `/jeffq-productions/` | `jeffq-productions/index.html` |
+| Spacebring admin app, case study | `/spacebring-admin/` | `spacebring-admin/index.html` |
+| Spacebring marketing website, case study | `/spacebring-marketing/` | `spacebring-marketing/index.html` |
+
+The `.html` files with the old names (`about.html`, `case-jeff.html` and so on) only send old links to the new addresses.
 
 ## What's inside
 
@@ -29,21 +33,10 @@ The site was designed in Figma and built in plain HTML, CSS and JavaScript. Ther
 ```
 .
 ├── index.html          Home page
-├── lace/               Home page styles and scripts: the lace butterfly, its dot grid, the polaroids
-├── about.html          About page
-├── about.css           About page styles
-├── about.js            About page scripts: scrolling, cursor, gallery, footer
-├── playground.html     Playground page (its scripts are inline)
-├── playground.css      Playground page styles
-├── case-spacebring.html  Spacebring case study
-├── case.css            Case study styles
-├── styles.css          Shared styles for About, Playground and the case study
-├── responsive.css/js   Laptop, tablet and phone layouts for those pages
-└── assets/
-    ├── about/          About page photographs
-    ├── playground/     Playground thumbnails, with full-size images in full/
-    ├── grid-overlay.svg
-    └── status-dot.svg
+├── 404.html            Page not found
+├── <page name>/        One folder per page, each with its index.html
+├── lace/               Styles and scripts for every page
+└── assets/             Pictures for About, Playground and the case studies
 ```
 
 ## Contact

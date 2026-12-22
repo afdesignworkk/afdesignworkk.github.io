@@ -2,140 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script>document.documentElement.classList.add('pre-in');setTimeout(()=>document.documentElement.classList.remove('pre-in'),6000)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jeff.Q Productions — Anna Fesenko</title>
+  <!-- This page lives at /jeffq-productions/ now. Links to the old address go straight on. -->
+  <link rel="canonical" href="https://afdesignworkk.github.io/jeffq-productions/">
   <meta name="description" content="Case study: designing and launching a portfolio website for Jeff.Q Productions, a filmmaker, with free hosting and no engineers.">
-  <link rel="canonical" href="https://afdesignworkk.github.io/case-jeff.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Anna Fesenko">
   <meta property="og:title" content="Jeff.Q Productions — Anna Fesenko">
   <meta property="og:description" content="Case study: designing and launching a portfolio website for Jeff.Q Productions, a filmmaker, with free hosting and no engineers.">
-  <meta property="og:url" content="https://afdesignworkk.github.io/case-jeff.html">
+  <meta property="og:url" content="https://afdesignworkk.github.io/jeffq-productions/">
   <meta property="og:image" content="https://afdesignworkk.github.io/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Anna Fesenko, UI/UX designer: a butterfly in lace dots beside the line Taste in every detail, care in every flow">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.ico?v=2" sizes="any">
-  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
-  <link rel="stylesheet" href="lace/lace.css?v=73">
-  <link rel="stylesheet" href="lace/study.css?v=26">
-  <link rel="stylesheet" href="lace/chrome.css?v=6">
+  <style>html { background: #f7f7f4; }</style>
+  <script>location.replace('/jeffq-productions/' + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url=/jeffq-productions/"></noscript>
 </head>
-<body class="st-page st-928">
-
-  <!-- The Jeff.Q Productions case study, from her Figma frame 868:1071: a
-       rail with All projects and the section index, one centred column with
-       the line, four facts, Jeff's home page on his pink, four sections and
-       grey tiles, and the home footer. -->
-
-  <div class="dots" aria-hidden="true"></div>
-  <header class="top">
-    <a href="index.html">Anna Fesenko</a>
-    <p class="clock"><time>11:15:45 PM GMT+2</time></p>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-    <nav id="menu" aria-label="Main">
-      <a class="tab" href="about.html">About</a>
-      <div class="drop">
-        <button class="drop__btn tab" type="button" aria-expanded="false" aria-controls="projects-menu">Projects</button>
-        <div class="drop__panel" id="projects-menu" hidden>
-          <ul>
-            <li><a class="row" href="case-jeff.html" aria-current="page"><span class="n">01</span><span class="t">Jeff.Q Productions<small>Portfolio website</small></span><span class="y">2026</span></a></li>
-            <li><a class="row" href="case-spacebring.html"><span class="n">02</span><span class="t">Spacebring<small>Admin web app</small></span><span class="y">2025</span></a></li>
-            <li><a class="row" href="case-marketing.html"><span class="n">03</span><span class="t">Spacebring<small>Marketing website</small></span><span class="y">2024</span></a></li>
-            <li><span class="row soon" aria-disabled="true"><span class="n">04</span><span class="t">TalentMinted<small>Job board system</small></span><span class="y">Soon</span></span></li>
-          </ul>
-        </div>
-      </div>
-      <a class="tab" href="playground.html">Playground</a>
-      <a class="tab" href="mailto:af.designworkk@gmail.com">Contact</a>
-    </nav>
-  </header>
-
-  <main class="st">
-    <!-- the rail: back to the work, and where you are in the story -->
-    <aside class="st-rail" data-in aria-label="Case study">
-      <a class="pill st-back" href="index.html#work"><span class="go"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M9.5 6h-7M5.5 3L2.5 6l3 3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-label>All projects</span></a>
-      <ol class="st-toc">
-        <li><a href="#s1">Overview</a></li>
-        <li><a href="#s2">Challenge</a></li>
-        <li><a href="#s3">Approach</a></li>
-        <li><a href="#s4">Outcome</a></li>
-      </ol>
-    </aside>
-
-    <div class="st-main">
-      <header class="st-top">
-        <h1 data-in>Designing and launching a filmmaker’s portfolio</h1>
-        <dl class="st-facts" data-in>
-          <div><dt>Role</dt><dd>UI/UX designer</dd></div>
-          <div><dt>Scope</dt><dd>Website design and build</dd></div>
-          <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Live website</dt><dd><a class="cs-out" href="https://jeffqproductions.github.io/" target="_blank" rel="noopener">Visit the site</a></dd></div>
-        </dl>
-      </header>
-      <figure class="st-hero st-hero--full" data-in><img src="assets/case-jeff/hero.webp?v=5" alt="The Jeff.Q Productions home page: the Maison Solenne film at the front of a reel of film cards on black, with its title, details and a numbered timeline below" width="1856" height="1220" decoding="async"></figure>
-
-      <section class="st-sec" id="s1" aria-labelledby="h-s1">
-        <h2 id="h-s1">Overview</h2>
-        <div class="txt">
-          <p>Jeff Qiu is a filmmaker and creative director who makes short films, spec ads and AI-built worlds as Jeff.Q Productions. His films lived on YouTube and Instagram, framed by those platforms’ interfaces instead of his own.</p>
-          <p>I designed and built the whole site on my own, from the first sketch to launch. It has a reel of his films, a page for every project, and a short path to his inbox. The films lead; the interface steps back.</p>
-        </div>
-      </section>
-      <div class="st-pics st-pics--bento"><figure class="st-tile"><img src="assets/case-jeff/info.webp?v=4" alt="The Info panel sliding over the reel: “Hi! I’m Jeff Qiu”, his services, creative partners and email, on Jeff’s pink" width="1148" height="1220" loading="lazy" decoding="async"></figure><figure class="st-tile"><img src="assets/case-jeff/orbit.webp?v=3" alt="The Open project cursor: a ring of text with an arrow, in Jeff’s pink" width="676" height="594" loading="lazy" decoding="async"></figure><figure class="st-tile"><img src="assets/case-jeff/icon.webp?v=4" alt="The Jeff.Q tab icon: a black J on a pink square" width="676" height="594" loading="lazy" decoding="async"></figure></div>
-
-      <section class="st-sec" id="s2" aria-labelledby="h-s2">
-        <h2 id="h-s2">Challenge</h2>
-        <div class="txt">
-          <p>A filmmaker’s site has two jobs: get someone to press play, then get them to write. Jeff had no single link that did either.</p>
-          <p>There was no budget for engineers or hosting. The site had to run for free, stay fast with heavy video, and let Jeff add films without help.</p>
-          <p>It also had to feel like his work: dark and cinematic on a phone as much as on a big screen, not a template with videos dropped in.</p>
-        </div>
-      </section>
-
-      <section class="st-sec" id="s3" aria-labelledby="h-s3">
-        <h2 id="h-s3">Approach</h2>
-        <div class="txt">
-          <p>Three questions shaped the structure: what a visitor sees first, how they move between films, and how they reach Jeff. The answers became a 3D reel on the home page, a page for every project, and an info panel with his story and email.</p>
-          <p>I designed every screen in Figma first. That runs from the loader, where his name forms out of dust, to the project pages with synopsis, credits, stills and music. Each film plays a 40-second cut on purpose: enough to feel the mood, and short enough to make people ask for the rest.</p>
-          <p>Then I built the site myself with AI coding tools and hosted it for free on GitHub Pages. I compressed and reframed the videos for phones and kept the sound off until a visitor turns it on. Every film has its own address and share card, so Jeff can send one project straight to a client.</p>
-        </div>
-      </section>
-      <div class="st-pics st-pics--one"><figure class="st-tile"><img src="assets/case-jeff/project.webp?v=4" alt="The Maison Solenne project page: title, details, the direction note, Jeff’s signature and three stills" width="1856" height="1220" loading="lazy" decoding="async"></figure></div>
-
-      <section class="st-sec" id="s4" aria-labelledby="h-s4">
-        <h2 id="h-s4">Outcome</h2>
-        <div class="txt">
-          <p>Jeff now has one link that holds all his work. Each film is shown the way he imagined it, and clients can copy his email in one click.</p>
-          <p>The site costs nothing to run and needed no engineering team. New films drop into the same structure, so the site grows with him.</p>
-        </div>
-      </section>
-      <div class="st-pics st-pics--bento st-pics--flip"><figure class="st-tile"><img src="assets/case-jeff/phones.webp?v=3" alt="The site on two phones: the home reel playing Maison Solenne, and the Mongolia project page" width="1148" height="1220" loading="lazy" decoding="async"></figure><figure class="st-tile"><img src="assets/case-jeff/loader.webp?v=3" alt="The loader: Jeff.Q Productions forming out of dust, at 72 percent" width="676" height="594" loading="lazy" decoding="async"></figure><figure class="st-tile"><img src="assets/case-jeff/drag.webp?v=3" alt="The Drag cursor: a ring of text with two arrows, on Jeff’s pink" width="676" height="594" loading="lazy" decoding="async"></figure></div>
-      <a class="st-next" href="case-spacebring.html"><span class="st-next__t"><span class="st-next__k">Next project</span><span class="st-next__n"><i>Spacebring admin web app</i></span></span><span class="st-next__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    </div>
-  </main>
-
-  <footer class="foot" id="contact">
-    <h2 class="foot__say">Have a project in mind? I’d love to hear about it.</h2>
-    <a class="foot__email ul" href="mailto:af.designworkk@gmail.com">af.designworkk@gmail.com</a>
-    <button class="pill foot__copy" type="button" data-copy="af.designworkk@gmail.com"><span data-label>Copy email</span><span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path class="cp-b" d="M7.875 7.875H10.125V1.875H4.125V4.125" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path class="cp-a" d="M7.875 4.125H1.875V10.125H7.875V4.125Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path class="cp-ok" d="M2.6 6.3l2.2 2.2 4.6-4.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span></button>
-    <div class="foot__row">
-      <p class="foot__c">© 2026 Anna Fesenko</p>
-      <ul class="foot__social"><li><a class="ul" href="https://www.linkedin.com/in/anna-fesenko-79b015271/" target="_blank" rel="noopener">LinkedIn</a></li><li><a class="ul" href="https://www.instagram.com/ai_annae21/" target="_blank" rel="noopener">Instagram</a></li><li><a class="ul" href="https://wa.me/ai_annae21" target="_blank" rel="noopener">WhatsApp</a></li></ul>
-      <p class="foot__status">Available worldwide</p>
-      <a class="ul foot__top" href="#">Back to top</a>
-    </div>
-  </footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
-  <script src="lace/lenis.min.js?v=1"></script>
-  <script type="module" src="lace/study.js?v=10"></script>
-  <script type="module" src="lace/mark.js?v=6"></script>
+<body>
+  <noscript><a href="/jeffq-productions/">Jeff.Q Productions — Anna Fesenko</a></noscript>
 </body>
 </html>

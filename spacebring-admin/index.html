@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('pre-in');setTimeout(()=>document.documentElement.classList.remove('pre-in'),6000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spacebring admin app — Anna Fesenko</title>
+  <meta name="description" content="Case study: designing a dedicated admin platform for Spacebring, a coworking management product, and the component system behind it.">
+  <link rel="canonical" href="https://afdesignworkk.github.io/spacebring-admin/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anna Fesenko">
+  <meta property="og:title" content="Spacebring admin app — Anna Fesenko">
+  <meta property="og:description" content="Case study: designing a dedicated admin platform for Spacebring, a coworking management product, and the component system behind it.">
+  <meta property="og:url" content="https://afdesignworkk.github.io/spacebring-admin/">
+  <meta property="og:image" content="https://afdesignworkk.github.io/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anna Fesenko, UI/UX designer: a butterfly in lace dots beside the line Taste in every detail, care in every flow">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/lace/lace.css?v=73">
+  <link rel="stylesheet" href="/lace/study.css?v=26">
+  <link rel="stylesheet" href="/lace/chrome.css?v=6">
+</head>
+<body class="st-page st-928 st-adm">
+
+  <!-- The Spacebring admin app case study, from her Figma frame 902:216, on
+       the same layout as the Jeff.Q case (928 wide): a rail with All projects
+       and the section index, one centred column with the line, four facts,
+       the Customers screen on mint, four sections and her tiles, and the
+       home footer. -->
+
+  <div class="dots" aria-hidden="true"></div>
+  <header class="top">
+    <a href="/">Anna Fesenko</a>
+    <p class="clock"><time>11:15:45 PM GMT+2</time></p>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu" aria-label="Main">
+      <a class="tab" href="/about/">About</a>
+      <div class="drop">
+        <button class="drop__btn tab" type="button" aria-expanded="false" aria-controls="projects-menu">Projects</button>
+        <div class="drop__panel" id="projects-menu" hidden>
+          <ul>
+            <li><a class="row" href="/jeffq-productions/"><span class="n">01</span><span class="t">Jeff.Q Productions<small>Portfolio website</small></span><span class="y">2026</span></a></li>
+            <li><a class="row" href="/spacebring-admin/" aria-current="page"><span class="n">02</span><span class="t">Spacebring<small>Admin web app</small></span><span class="y">2025</span></a></li>
+            <li><a class="row" href="/spacebring-marketing/"><span class="n">03</span><span class="t">Spacebring<small>Marketing website</small></span><span class="y">2024</span></a></li>
+            <li><span class="row soon" aria-disabled="true"><span class="n">04</span><span class="t">TalentMinted<small>Job board system</small></span><span class="y">Soon</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <a class="tab" href="/playground/">Playground</a>
+      <a class="tab" href="mailto:af.designworkk@gmail.com">Contact</a>
+    </nav>
+  </header>
+
+  <main class="st">
+    <!-- the rail: back to the work, and where you are in the story -->
+    <aside class="st-rail" data-in aria-label="Case study">
+      <a class="pill st-back" href="/#work"><span class="go"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M9.5 6h-7M5.5 3L2.5 6l3 3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-label>All projects</span></a>
+      <ol class="st-toc">
+        <li><a href="#s1">Overview</a></li>
+        <li><a href="#s2">Challenge</a></li>
+        <li><a href="#s3">Approach</a></li>
+        <li><a href="#s4">Outcome</a></li>
+      </ol>
+    </aside>
+
+    <div class="st-main">
+      <header class="st-top">
+        <h1 data-in>Building a dedicated admin platform for Spacebring</h1>
+        <dl class="st-facts" data-in>
+          <div><dt>Role</dt><dd>UI/UX designer</dd></div>
+          <div><dt>Scope</dt><dd>Web app, design system</dd></div>
+          <div><dt>Year</dt><dd>2025</dd></div>
+          <div><dt>Launch</dt><dd><a class="cs-out" href="https://www.spacebring.com/blog/all-new-spacebring" target="_blank" rel="noopener">Read the launch post</a></dd></div>
+        </dl>
+      </header>
+      <figure class="st-hero st-hero--full" data-in><img src="/assets/case-spacebring/hero.webp?v=4" alt="The Spacebring admin app: the Customers list of a coworking space, with each member’s subscription, renewal date, payment method and invoices" width="1856" height="1220" decoding="async"></figure>
+
+      <section class="st-sec" id="s1" aria-labelledby="h-s1">
+        <h2 id="h-s1">Overview</h2>
+        <div class="txt">
+          <p>Spacebring is a coworking management platform. Operators use it to run bookings, billing, access control, customers, events and community from one place.</p>
+          <p>I designed the new admin platform, the product operators and community managers use to run their spaces every day. It covers customers, desks, visitors, events, chat, the community feed and the shop. I also built the component library the whole platform is made from.</p>
+        </div>
+      </section>
+      <div class="st-pics st-pics--bento"><figure class="st-tile"><img src="/assets/case-spacebring/visitors.webp?v=2" alt="The admin app on a phone: the Visitors screen with today’s expected and checked-out guests and their hosts" width="1148" height="1220" loading="lazy" decoding="async"></figure><figure class="st-tile"><img src="/assets/case-spacebring/menu.webp?v=2" alt="A menu from the component library: Invite multiple users, Create company, Nonmembers" width="676" height="594" loading="lazy" decoding="async"></figure><figure class="st-tile"><img src="/assets/case-spacebring/avatars.webp?v=2" alt="Six letter avatars from the component library, each in its own colour" width="676" height="594" loading="lazy" decoding="async"></figure></div>
+
+      <section class="st-sec" id="s2" aria-labelledby="h-s2">
+        <h2 id="h-s2">Challenge</h2>
+        <div class="txt">
+          <p>Spacebring started as one app for both members and operators. Members book a desk and talk to their community. Operators manage customers, desks, payments and events across a whole space. As the product grew, one app couldn’t serve both well. Each admin feature made the member app heavier, and the member app limited what admins could do.</p>
+          <p>The answer was two products: the member app, and a new platform made only for operators.</p>
+          <p>The hard part was keeping it Spacebring. The admin platform had to hold far more data and actions than the member app. Yet existing customers had to feel at home in it from the first day.</p>
+        </div>
+      </section>
+
+      <section class="st-sec" id="s3" aria-labelledby="h-s3">
+        <h2 id="h-s3">Approach</h2>
+        <div class="txt">
+          <p>I started from an admin’s day: what they check every morning, what they repeat many times, and what they rarely touch. That order shaped the navigation. Everyday work is close at hand, and rare settings stay out of the way.</p>
+          <p>I designed the platform one feature at a time, with the same rules on every screen: one way to find, filter and edit, and one place for actions. Once an admin learns one screen, they know them all. On data-heavy screens, a clear hierarchy keeps long tables readable.</p>
+          <p>Alongside the screens, I built a component library from Spacebring’s existing type, colours and spacing. That kept the new platform familiar and let each new feature be put together from parts that already existed.</p>
+        </div>
+      </section>
+      <div class="st-pics st-pics--one"><figure class="st-tile"><img src="/assets/case-spacebring/chat.webp?v=3" alt="The Chats screen of the admin app: a list of member conversations and an open chat welcoming a new member to Green Rooms" width="1856" height="1220" loading="lazy" decoding="async"></figure></div>
+
+      <section class="st-sec" id="s4" aria-labelledby="h-s4">
+        <h2 id="h-s4">Outcome</h2>
+        <div class="txt">
+          <p>The admin platform launched as its own product. Operators got a workspace made for running a space, and members kept a simpler app.</p>
+          <p>The component library became the base of the whole platform. New features reuse its parts, so the product stays consistent as it grows.</p>
+        </div>
+      </section>
+      <div class="st-pics st-pics--one"><figure class="st-tile"><img src="/assets/case-spacebring/shop.webp?v=2" alt="The Shop screen of the admin app: members’ orders from the café, with product, customer, payment and date" width="1856" height="1220" loading="lazy" decoding="async"></figure></div>
+      <a class="st-next" href="/spacebring-marketing/"><span class="st-next__t"><span class="st-next__k">Next project</span><span class="st-next__n"><i>Spacebring marketing website</i></span></span><span class="st-next__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+  </main>
+
+  <footer class="foot" id="contact">
+    <h2 class="foot__say">Have a project in mind? I’d love to hear about it.</h2>
+    <a class="foot__email ul" href="mailto:af.designworkk@gmail.com">af.designworkk@gmail.com</a>
+    <button class="pill foot__copy" type="button" data-copy="af.designworkk@gmail.com"><span data-label>Copy email</span><span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path class="cp-b" d="M7.875 7.875H10.125V1.875H4.125V4.125" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path class="cp-a" d="M7.875 4.125H1.875V10.125H7.875V4.125Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path class="cp-ok" d="M2.6 6.3l2.2 2.2 4.6-4.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span></button>
+    <div class="foot__row">
+      <p class="foot__c">© 2026 Anna Fesenko</p>
+      <ul class="foot__social"><li><a class="ul" href="https://www.linkedin.com/in/anna-fesenko-79b015271/" target="_blank" rel="noopener">LinkedIn</a></li><li><a class="ul" href="https://www.instagram.com/ai_annae21/" target="_blank" rel="noopener">Instagram</a></li><li><a class="ul" href="https://wa.me/ai_annae21" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+      <p class="foot__status">Available worldwide</p>
+      <a class="ul foot__top" href="#">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+  <script src="/lace/lenis.min.js?v=1"></script>
+  <script type="module" src="/lace/study.js?v=10"></script>
+  <script type="module" src="/lace/mark.js?v=6"></script>
+</body>
+</html>

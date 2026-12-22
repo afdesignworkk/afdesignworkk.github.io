@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="pg">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('pre-in');setTimeout(()=>document.documentElement.classList.remove('pre-in'),6000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playground — Anna Fesenko</title>
+  <meta name="description" content="Concepts, visuals and everything in between: covers, ads, logos and app concepts by Anna Fesenko.">
+  <link rel="canonical" href="https://afdesignworkk.github.io/playground/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anna Fesenko">
+  <meta property="og:title" content="Playground — Anna Fesenko">
+  <meta property="og:description" content="Concepts, visuals and everything in between: covers, ads, logos and app concepts by Anna Fesenko.">
+  <meta property="og:url" content="https://afdesignworkk.github.io/playground/">
+  <meta property="og:image" content="https://afdesignworkk.github.io/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anna Fesenko, UI/UX designer: a butterfly in lace dots beside the line Taste in every detail, care in every flow">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/lace/lace.css?v=73">
+  <link rel="stylesheet" href="/lace/play.css?v=10">
+  <link rel="stylesheet" href="/lace/chrome.css?v=6">
+</head>
+<body>
+
+  <!-- Playground, in the home page's style: a cream table with the page's faint
+       dot grid, the work laid out on it at her Figma positions (337:25785),
+       dragged around as one board (lace/play.js). Hovering a piece lifts it
+       with a soft shadow and shows its line underneath (her 818:349). -->
+
+  <div class="veil on" aria-hidden="true"></div>
+  <header class="top">
+    <a href="/">Anna Fesenko</a>
+    <p class="clock"><time>11:15:45 PM GMT+2</time></p>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu" aria-label="Main">
+      <a class="tab" href="/about/">About</a>
+      <div class="drop">
+        <button class="drop__btn tab" type="button" aria-expanded="false" aria-controls="projects-menu">Projects</button>
+        <div class="drop__panel" id="projects-menu" hidden>
+          <ul>
+            <li><a class="row" href="/jeffq-productions/"><span class="n">01</span><span class="t">Jeff.Q Productions<small>Portfolio website</small></span><span class="y">2026</span></a></li>
+            <li><a class="row" href="/spacebring-admin/"><span class="n">02</span><span class="t">Spacebring<small>Admin web app</small></span><span class="y">2025</span></a></li>
+            <li><a class="row" href="/spacebring-marketing/"><span class="n">03</span><span class="t">Spacebring<small>Marketing website</small></span><span class="y">2024</span></a></li>
+            <li><span class="row soon" aria-disabled="true"><span class="n">04</span><span class="t">TalentMinted<small>Job board system</small></span><span class="y">Soon</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <a class="tab" href="/playground/" aria-current="page">Playground</a>
+      <a class="tab" href="mailto:af.designworkk@gmail.com">Contact</a>
+    </nav>
+  </header>
+
+  <main class="board" aria-label="Playground">
+    <div class="board__dots" aria-hidden="true"></div>
+    <div class="board__layer">
+      <h1 class="board__title" data-in><span>Concepts, visuals, and</span> <span>everything in between</span></h1>
+      <p class="board__hint" data-in>Drag to look around</p>
+
+      <!-- each piece at its place on her frame: x, y, width, height -->
+      <figure class="piece" style="--x: 429; --y: -159; --w: 350; --h: 437.5">
+        <img src="/assets/playground/nibble-wonders.png" width="350" height="438" alt="Nibble ad: Unlock math's hidden wonders" draggable="false">
+        <figcaption class="piece__cap">Meta ad campaign for Nibble's marketing design course (2025)</figcaption>
+      </figure>
+      <figure class="piece" style="--x: 964; --y: 62; --w: 500; --h: 281.25">
+        <img src="/assets/playground/contracts.png" width="500" height="281" alt="Spacebring cover: Introduction to contracts and eSignature" draggable="false">
+        <figcaption class="piece__cap">YouTube cover system for Spacebring product introductions (2026)</figcaption>
+      </figure>
+      <figure class="piece" style="--x: -260; --y: 111; --w: 500; --h: 281.25">
+        <img src="/assets/playground/coworker.png" width="500" height="281" alt="Spacebring live stream cover: Meet your new coworker" draggable="false">
+        <figcaption class="piece__cap">YouTube cover system for Spacebring webinars (2026)</figcaption>
+      </figure>
+      <figure class="piece" style="--x: 1591; --y: 397; --w: 230; --h: 230">
+        <img src="/assets/playground/logo-moon.png" width="230" height="230" alt="Logo concept: an orange crescent" draggable="false">
+        <figcaption class="piece__cap">Mobile app logo concept for a UI/UX course (2023)</figcaption>
+      </figure>
+      <figure class="piece" style="--x: 1649; --y: -109; --w: 500; --h: 281.25">
+        <img src="/assets/playground/cinema.png" width="500" height="281" alt="Cinema app concept: three phone screens" draggable="false">
+        <figcaption class="piece__cap">Mobile app design concept for a cinema ticket booking app (2023)</figcaption>
+      </figure>
+      <figure class="piece" style="--x: -525; --y: 617; --w: 350; --h: 437.5">
+        <img src="/assets/playground/nibble-color.png" width="350" height="438" alt="Nibble ad: From confusion to color, your math journey" draggable="false">
+        <figcaption class="piece__cap">Meta ad campaign for Nibble's final course project (2025)</figcaption>
+      </figure>
+      <figure class="piece" style="--x: 10; --y: 680; --w: 230; --h: 230">
+        <img src="/assets/playground/logo-gl.png" width="230" height="230" alt="Logo concept: GL" draggable="false">
+        <figcaption class="piece__cap">Logo concept for a first self-initiated project (2022)</figcaption>
+      </figure>
+      <figure class="piece" style="--x: 470; --y: 802; --w: 500; --h: 281.25">
+        <img src="/assets/playground/anan.png" width="500" height="281" alt="AN·AN Pilates Studio brand banner" draggable="false">
+        <figcaption class="piece__cap">Banner concept for a pilates studio launch (2024)</figcaption>
+      </figure>
+      <figure class="piece" style="--x: 1200; --y: 725; --w: 350; --h: 350">
+        <img src="/assets/playground/valentines.png" width="350" height="350" alt="Spacebring post: Happy Valentine's Day" draggable="false">
+        <figcaption class="piece__cap">Social media posts for Spacebring (2026)</figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script type="module" src="/lace/play.js?v=13"></script>
+</body>
+</html>
